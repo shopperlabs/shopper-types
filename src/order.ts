@@ -134,8 +134,8 @@ export interface Order extends Entity {
   shippings?: OrderShipping[]
   /** The child orders (for split orders). */
   children?: Order[]
-  /** The refund for the order. */
-  refund?: OrderRefund
+  /** The refunds for the order. */
+  refunds?: OrderRefund[]
 }
 
 /**
@@ -183,7 +183,7 @@ export interface OrderItem extends Entity {
  */
 export interface OrderAddress extends Entity {
   /** The first name. */
-  first_name: string
+  first_name: string | null
   /** The last name. */
   last_name: string
   /** The computed full name. */
@@ -242,8 +242,6 @@ export interface OrderShipping extends Entity {
   items?: OrderItem[]
   /** The shipment tracking events. */
   events?: OrderShippingEvent[]
-  /** The tax lines. */
-  taxLines?: OrderTaxLine[]
 }
 
 /**

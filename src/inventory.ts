@@ -34,9 +34,9 @@ export interface Inventory extends Entity {
   /** The longitude of the inventory location. */
   longitude: number
   /** The country ID of the inventory location. */
-  country_id: ResourceId
+  country_id: ResourceId | null
   /** The country of the inventory location. */
-  country?: Country
+  country?: Country | null
   /** The inventory histories. */
   histories?: InventoryHistory[]
 }
@@ -45,10 +45,10 @@ export interface Inventory extends Entity {
  * InventoryHistory model.
  */
 export interface InventoryHistory extends Entity {
-  /** The new quantity after the adjustment. */
+  /** The signed quantity of the movement. */
   quantity: number
-  /** The old quantity before the adjustment. */
-  old_quantity: number | null
+  /** The stock of the inventory before the movement. */
+  old_quantity: number
   /** The event that triggered this history entry. */
   event: string | null
   /** The description of the history entry. */
@@ -65,8 +65,8 @@ export interface InventoryHistory extends Entity {
   reference_id?: ResourceId | null
   /** The type of the reference entity. */
   reference_type?: string | null
-  /** The computed adjustment display. */
-  adjustment?: string | number
+  /** The stock of the inventory once this movement is applied. */
+  stock_after?: number
   /** The inventory location. */
   inventory?: Inventory
 }
